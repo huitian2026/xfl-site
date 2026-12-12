@@ -1,0 +1,37 @@
+青岛薪富莱官网 部署包自检记录
+================================
+
+一、包内文件（共 10 个）
+  index.html                        首页（单文件，284 KB）
+  images/recycled-pellets-hero.jpg  首页主视觉
+  images/pellets-natural.jpg        产品图
+  images/pellets-blue.jpg           产品图
+  images/pellets-black.jpg          产品图
+  images/supply-warehouse.jpg       仓储图
+  attachments/company-reference.jpg 公司参考图
+  .nojekyll                         GitHub Pages 免 Jekyll 处理
+  netlify.toml                      Netlify 配置
+  vercel.json                       Vercel 配置
+  README.md                         四种上线方式说明
+
+二、HTTP 可达性实测（本地静态服务器，逐条请求）
+  200  /
+  200  /images/recycled-pellets-hero.jpg
+  200  /images/pellets-natural.jpg
+  200  /images/pellets-blue.jpg
+  200  /images/pellets-black.jpg
+  200  /images/supply-warehouse.jpg
+  200  /attachments/company-reference.jpg
+结论：无 404，无裂图。
+
+三、路径检查
+  页面内所有资源均为相对路径（images/…、attachments/…），
+  不含写死的域名或绝对路径，因此换任何托管平台、换任何目录名都能正常显示。
+
+四、离线预览
+  解压后双击 index.html 即可在浏览器中直接查看，无需联网、无需服务器，
+  适合先给客户看效果，再决定上线平台。
+
+五、必须由账号持有人完成的一步
+  注册 / 登录托管平台并授权（GitHub、Netlify、Vercel 任选其一）。
+  这一步涉及账号凭据，只能由本人操作，其余步骤照 README 执行即可。
